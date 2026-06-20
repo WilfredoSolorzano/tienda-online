@@ -1,0 +1,475 @@
+:root {
+    --cor-primaria: #ff5722;
+    --cor-primaria-hover: #e64a19;
+    --cor-indicado: #ff2e63;
+    --cor-desconto: #ffd600;
+    --cor-preco: #d32f2f;
+    --cor-texto: #333;
+    --cor-texto-claro: #888;
+    --cor-borda: #e0e0e0;
+    --cor-fundo: #f4f4f4;
+    --cor-card: #fff;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.45;
+}
+
+/* Cabeçalho com imagem de fundo */
+header {
+    position: relative;
+    color: #fff;
+    text-align: center;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.header-bg {
+    position: absolute;
+    inset: 0;
+    /* Imagem do banner (pode trocar pela sua própria imagem) */
+    background:
+        linear-gradient(135deg, rgba(26, 26, 46, 0.88) 0%, rgba(255, 46, 99, 0.75) 100%),
+        url('images/banner.png') center/cover no-repeat;
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2.5rem 1rem;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Menu de categorias */
+nav.categorias {
+    background-color: #fff;
+    border-bottom: 1px solid var(--cor-borda);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.85rem 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+
+.nav-container::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-btn {
+    flex-shrink: 0;
+    background-color: #fff;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.nav-btn.ativo {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border-color: var(--cor-primaria);
+}
+
+/* No celular o menu fica alinhado à esquerda com rolagem */
+@media (min-width: 768px) {
+    .nav-container {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Container do catálogo no estilo Shopee */
+.catalogo {
+    max-width: 1400px;
+    margin: 1.5rem auto;
+    padding: 0 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .catalogo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .catalogo {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .catalogo {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* Card de produto */
+.card-produto {
+    background-color: var(--cor-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    border-color: #ffab91;
+}
+
+.card-produto {
+    cursor: pointer;
+}
+
+/* Badges no topo do card */
+.badges {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.45rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.badge-indicado {
+    background-color: var(--cor-indicado);
+    color: #fff;
+}
+
+.badge-desconto {
+    background-color: var(--cor-desconto);
+    color: #333;
+}
+
+/* Imagem do produto */
+.img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f8f8f8;
+    position: relative;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Informações do produto */
+.info {
+    padding: 0.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--cor-texto);
+    line-height: 1.35;
+    /* Limita o título a 2 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.4em;
+}
+
+.linha-preco {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 0.55rem;
+    gap: 0.5rem;
+}
+
+.preco {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cor-preco);
+}
+
+.vendas {
+    font-size: 0.7rem;
+    color: var(--cor-texto-claro);
+    white-space: nowrap;
+}
+
+.comissao {
+    font-size: 0.72rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* Botão estilo "Obter link" da Shopee */
+.botao {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--cor-primaria);
+    color: var(--cor-primaria);
+    background-color: #fff;
+    padding: 0.55rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.7rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao:hover {
+    background-color: var(--cor-primaria);
+    color: #fff;
+}
+
+/* Modal de detalhes do produto */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-fundo {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-caixa {
+    position: relative;
+    background-color: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+    animation: modalEntrar 0.25s ease;
+}
+
+@keyframes modalEntrar {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.9rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-fechar:hover {
+    color: #333;
+}
+
+.modal h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: #222;
+}
+
+.modal-corpo {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.modal-imagem {
+    flex: 0 0 240px;
+}
+
+.modal-imagem img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    background-color: #f5f5f5;
+}
+
+.modal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-titulo-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-titulo-linha h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.35;
+}
+
+.modal-titulo-linha a {
+    color: #1a73e8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.modal-titulo-linha a:hover {
+    text-decoration: underline;
+}
+
+.modal-avaliacao {
+    color: #ffd600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.modal-vendas {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+}
+
+.modal-preco {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--cor-preco);
+    margin-bottom: 1.2rem;
+}
+
+.modal-botao {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.modal-botao:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+/* Responsivo do modal */
+@media (max-width: 640px) {
+    .modal-corpo {
+        flex-direction: column;
+    }
+
+    .modal-imagem {
+        flex: 0 0 auto;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+}
+
+/* Rodapé */
+footer {
+    background-color: #1a1a2e;
+    color: #aaa;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+footer strong {
+    color: #fff;
+}
