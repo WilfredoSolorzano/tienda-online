@@ -265,16 +265,16 @@ const produtos = [
     linkShopee: "https://s.shopee.com.br/AKYN9fH3xC",
   },
   {
-    imagem: "./images/miniaturasProdutos/ropa20.webp",
+    imagem: "./images/miniaturasProdutos/ropa21.webp",
     titulo:
-      "Sexy Bikini Roupa Interior Leve De Secagem Rápida Triângulo Cor Sólida Cintura Baixa Respirável Casual Moda AD325",
+      "Sunga Boxer Jaguar - Bienpati - Moda Praia - Sunga Masculina - Moda praia - Sunga masculina",
     categoria: "Cuecas Importadas",
-    preco: "R$21,08",
-    vendas: 58,
-    avaliacao: 4.7,
+    preco: "R$79,50",
+    vendas: "1mil+",
+    avaliacao: 4.9,
     desconto: null,
     indicado: true,
-    linkShopee: "https://s.shopee.com.br/gNreTMp2P",
+    linkShopee: "https://s.shopee.com.br/gNswXMnXU",
   },
 ];
 
